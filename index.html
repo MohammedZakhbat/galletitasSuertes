@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Galletitas de la Suerte</title>
+
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-amber-100 via-orange-50 to-yellow-100 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl bg-white rounded-[35px] shadow-2xl overflow-hidden">
+
+        <div class="bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-7 text-center">
+
+            <h1 class="text-4xl md:text-5xl font-black text-white">
+                🍪 Galletitas de la Suerte
+            </h1>
+
+            <p class="text-orange-100 mt-3">
+                Descubre tu mensaje secreto
+            </p>
+
+        </div>
+
+        <div class="p-6 md:p-8">
+
+            <details class="bg-orange-50 rounded-2xl p-5 border border-orange-100 mb-6">
+
+                <summary class="cursor-pointer font-bold text-orange-700 text-lg">
+                    Instrucciones
+                </summary>
+
+                <div class="mt-4 text-gray-700 space-y-3 text-sm">
+
+                    <p>
+                        Haz clic en el botón para abrir la galleta y descubrir tu fortuna.
+                    </p>
+
+                    <ol class="list-decimal ml-5 space-y-2">
+
+                        <li>Se mostrará una galleta abierta.</li>
+
+                        <li>Recibirás un mensaje aleatorio.</li>
+
+                        <li>Puedes volver a jugar cuando quieras.</li>
+
+                    </ol>
+
+                </div>
+
+            </details>
+
+            <div class="flex justify-center mb-6">
+
+                <img id="imagenGalleta"
+                    src="./img/galletas1.png"
+                    alt="Galletita"
+                    class="w-64 md:w-72 drop-shadow-2xl transition duration-500">
+
+            </div>
+
+            <div id="mensaje"
+                class="bg-orange-50 border border-orange-100 rounded-2xl min-h-[80px] flex items-center justify-center text-center px-5 py-4 text-lg font-semibold text-gray-700 mb-6">
+
+                Haz clic para descubrir tu fortuna ✨
+
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+
+                <button onclick="mostrarMensaje()"
+                    class="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 hover:scale-105 transition duration-300 text-white font-bold py-4 rounded-2xl shadow-lg">
+
+                    🍪 Click para ver el mensaje
+
+                </button>
+
+                <button onclick="reiniciarJuego()"
+                    class="flex-1 bg-gray-200 hover:bg-gray-300 transition text-gray-700 font-bold py-4 rounded-2xl">
+
+                    🔄 Volver a jugar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const mensajes = [
+
+            "Hoy será un día increíble ✨",
+            "La suerte está de tu lado 🍀",
+            "Grandes oportunidades llegarán pronto 🚀",
+            "Nunca dejes de creer en ti 💪",
+            "Algo maravilloso está por comenzar 🌟",
+            "Tu sonrisa cambiará el día de alguien 😊",
+            "El éxito llegará muy pronto 🏆"
+
+        ];
+
+        function mostrarMensaje() {
+
+            let numeroRandom = Math.floor(Math.random() * mensajes.length);
+
+            document.getElementById("mensaje").textContent =
+                mensajes[numeroRandom];
+
+            document.getElementById("imagenGalleta").src =
+                "./img/galletas2.png";
+
+        }
+
+        function reiniciarJuego() {
+
+            document.getElementById("mensaje").textContent =
+                "Haz clic para descubrir tu fortuna ✨";
+
+            document.getElementById("imagenGalleta").src =
+                "./img/galletas1.png";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
